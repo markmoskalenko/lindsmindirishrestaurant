@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lindsmind · Editorial Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --linen: #F4EFE4;
+    --linen-deep: #ECE5D4;
+    --paper: #FBF8F0;
+    --ink: #1C1A14;
+    --ink-soft: #4A463C;
+    --green: #19372B;
+    --green-2: #2A4D3D;
+    --brass: #9C7C42;
+    --brass-light: #BC9A5C;
+    --rule: rgba(28,26,20,0.16);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--linen);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -0.01em; }
+
+  /* placeholder image */
+  .ph {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(25,55,43,0.07), rgba(156,124,66,0.10)),
+      var(--linen-deep);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .ph::after {
+    content: attr(data-cap);
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--ink-soft); opacity: 0.6;
+  }
+  .ph::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(28,26,20,0.10) 1px, transparent 0);
+    background-size: 7px 7px; opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244,239,228,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+  .brand { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand span { color: var(--brass); }
+  .nav-links { display: flex; gap: 38px; align-items: center; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a.btn-solid { color: var(--paper); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none; transition: all .25s ease; white-space: nowrap;
+  }
+  .btn-solid {
+    background: var(--green); color: var(--paper); padding: 13px 26px; border: 1px solid var(--green);
+  }
+  .btn-solid:hover { background: var(--green-2); }
+  .btn-line {
+    background: transparent; color: var(--ink); padding: 13px 26px; border: 1px solid var(--ink);
+  }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+
+  /* HERO */
+  header.hero { padding: 70px 0 90px; }
+  .hero-label { display: flex; align-items: center; gap: 16px; justify-content: center; }
+  .hero-label .label { white-space: nowrap; }
+  .hero-label .ln { width: 48px; height: 1px; background: var(--brass); }
+  .hero h1 {
+    font-size: clamp(54px, 9.5vw, 138px);
+    text-align: center; margin: 26px 0 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero-sub {
+    text-align: center; max-width: 540px; margin: 0 auto 38px;
+    font-size: 19px; color: var(--ink-soft); line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; margin-bottom: 64px; }
+  .hero-img { height: clamp(340px, 52vw, 620px); }
+  .hero-meta { display: flex; justify-content: space-between; margin-top: 22px; flex-wrap: wrap; gap: 18px; }
+  .hero-meta div { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .hero-meta b { font-family: var(--serif); font-size: 22px; color: var(--ink); font-weight: 600; display: block; }
+
+  /* generic section */
+  section { padding: 100px 0; }
+  section.wrap { padding-top: 100px; padding-bottom: 100px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 56px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(38px, 5vw, 62px); max-width: 9ch; }
+  .sec-head p { max-width: 34ch; color: var(--ink-soft); }
+
+  /* STORY */
+  .story { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .story-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 70px; align-items: center; }
+  .story-img { height: 560px; }
+  .story-copy h2 { font-size: clamp(36px, 4.6vw, 58px); margin: 22px 0 26px; }
+  .story-copy p { color: var(--ink-soft); margin-bottom: 20px; font-size: 18px; }
+  .story-sign { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--green); margin-top: 30px; }
+
+  /* MENU */
+  .menu-list { border-top: 1px solid var(--rule); }
+  .menu-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: baseline;
+    padding: 28px 0; border-bottom: 1px solid var(--rule); transition: padding-left .3s ease;
+  }
+  .menu-row:hover { padding-left: 14px; }
+  .menu-row .dish { font-family: var(--serif); font-size: 30px; font-weight: 500; }
+  .menu-row .desc { color: var(--ink-soft); font-size: 15px; margin-top: 4px; max-width: 56ch; }
+  .menu-row .price { font-family: var(--serif); font-size: 26px; color: var(--brass); white-space: nowrap; }
+  .menu-foot { margin-top: 44px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* GALLERY */
+  .gallery { background: var(--green); color: var(--paper); }
+  .gallery .label { color: var(--brass-light); }
+  .gallery h2 { color: var(--paper); }
+  .gallery .sec-head p { color: rgba(251,248,240,0.7); }
+  .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 14px; }
+  .gallery .ph { border-color: rgba(251,248,240,0.18); background:
+    linear-gradient(135deg, rgba(251,248,240,0.06), rgba(188,154,92,0.14)), #14302539; }
+  .gallery .ph::after { color: rgba(251,248,240,0.65); }
+  .gallery .ph::before { background-image: radial-gradient(circle at 1px 1px, rgba(251,248,240,0.10) 1px, transparent 0); }
+  .g-tall { grid-row: span 2; }
+  .g-wide { grid-column: span 2; }
+
+  /* EVENTS + ORDER split */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card {
+    border: 1px solid var(--rule); padding: 48px; display: flex; flex-direction: column;
+    min-height: 460px; background: var(--paper); transition: transform .3s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .ph { height: 220px; margin-bottom: 30px; }
+  .card h3 { font-size: 36px; margin-bottom: 14px; }
+  .card p { color: var(--ink-soft); margin-bottom: auto; }
+  .card a { margin-top: 28px; align-self: flex-start; }
+
+  /* RESERVE */
+  .reserve { background: var(--paper); border-top: 1px solid var(--rule); }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .res-copy h2 { font-size: clamp(40px, 5.4vw, 70px); margin: 22px 0 22px; }
+  .res-copy p { color: var(--ink-soft); font-size: 18px; max-width: 38ch; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  input, select {
+    font-family: var(--sans); font-size: 16px; padding: 14px 16px;
+    border: 1px solid var(--rule); background: var(--linen); color: var(--ink);
+    border-radius: 0; transition: border-color .2s;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--green); }
+  form .btn-solid { grid-column: 1 / -1; justify-content: center; border: none; }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: var(--linen); padding: 84px 0 40px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(244,239,228,0.16); }
+  .foot-grid h4 { font-family: var(--sans); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light); margin-bottom: 22px; }
+  .foot-grid p, .foot-grid a { color: rgba(244,239,228,0.72); font-size: 15px; line-height: 1.9; text-decoration: none; display: block; }
+  .foot-grid a:hover { color: var(--linen); }
+  .foot-brand { font-family: var(--serif); font-size: 40px; font-weight: 600; }
+  .foot-brand span { color: var(--brass-light); }
+  .foot-brand + p { margin-top: 16px; max-width: 30ch; }
+  .foot-bottom { display: flex; justify-content: space-between; padding-top: 28px; flex-wrap: wrap; gap: 12px; }
+  .foot-bottom p { color: rgba(244,239,228,0.5); font-size: 13px; letter-spacing: 0.04em; }
+
+  /* .rv kept as a markup hook; content is statically visible (preview pauses CSS anims) */
+  .rv { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .story-grid, .res-grid, .duo { grid-template-columns: 1fr; gap: 36px; }
+    .story-img { height: 380px; }
+    .gal-grid { grid-template-columns: repeat(2, 1fr); }
+    form { grid-template-columns: 1fr; }
+    .menu-row { grid-template-columns: 1fr; }
+    section { padding: 70px 0; }
+    section.wrap { padding-top: 70px; padding-bottom: 70px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">Linds<span>·</span>mind</div>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#events">Events</a>
+      <a href="#reserve" class="btn btn-solid">Reserve</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1C1A14" stroke-width="1.4"><line x1="3" y1="8" x2="23" y2="8"/><line x1="3" y1="14" x2="23" y2="14"/><line x1="3" y1="20" x2="23" y2="20"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-label rv"><span class="ln"></span><span class="label">Irish Kitchen &amp; Hearth</span><span class="ln"></span></div>
+  <h1 class="rv">A modern<br>Irish <em>table</em></h1>
+  <p class="hero-sub rv">Seasonal cooking rooted in the island's larder — open fire, slow days, and the kind of welcome you only find at a proper Irish table.</p>
+  <div class="hero-cta rv">
+    <a href="#reserve" class="btn btn-solid">Reserve a table</a>
+    <a href="#menu" class="btn btn-line">View the menu</a>
+  </div>
+  <div class="ph hero-img rv" data-cap="Hero — open hearth & dining room"></div>
+  <div class="hero-meta rv">
+    <div><b>Tue – Sun</b>Dinner from 17:30</div>
+    <div><b>Sunday Roast</b>12:30 – 16:00</div>
+    <div><b>The Quay</b>Galway, Ireland</div>
+    <div><b>+353 91 000 000</b>Reservations welcome</div>
+  </div>
+</header>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="ph story-img rv" data-cap="Chef at the pass"></div>
+    <div class="story-copy rv">
+      <span class="label">Our Story</span>
+      <h2>From the island's larder to your table.</h2>
+      <p>Lindsmind began as a small fire and a long table. Three decades on, we still cook the way the seasons ask us to — turf-smoked fish from the west coast, lamb from the hills, butter and cream from farms we know by name.</p>
+      <p>Nothing is hurried. Bread is baked each morning, stocks simmer overnight, and the hearth is lit before the first guest arrives. It is Irish cooking, made with care and a quiet sense of place.</p>
+      <div class="story-sign">— Niamh &amp; Cillian Lindsay</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="wrap">
+  <div class="sec-head rv">
+    <div>
+      <span class="label">The Menu</span>
+      <h2>Seasonal &amp; signature</h2>
+    </div>
+    <p>A glimpse of the table. Our full menu changes with the markets — ask your server for today's catch and the chef's late additions.</p>
+  </div>
+  <div class="menu-list rv">
+    <div class="menu-row">
+      <div><div class="dish">Seafood Chowder</div><div class="desc">Smoked haddock, mussels &amp; salmon, leek, warm brown soda bread.</div></div>
+      <div class="price">€14</div>
+    </div>
+    <div class="menu-row">
+      <div><div class="dish">Dingle Bay Oysters</div><div class="desc">Six rock oysters, shallot mignonette, lemon, brown bread &amp; butter.</div></div>
+      <div class="price">€18</div>
+    </div>
+    <div class="menu-row">
+      <div><div class="dish">Guinness-Braised Beef Cheek</div><div class="desc">Slow-cooked overnight, buttered colcannon, glazed root, bone marrow jus.</div></div>
+      <div class="price">€29</div>
+    </div>
+    <div class="menu-row">
+      <div><div class="dish">Pan-Seared Atlantic Hake</div><div class="desc">Brown butter, sea herbs, crushed Comber potatoes, mussel cream.</div></div>
+      <div class="price">€27</div>
+    </div>
+    <div class="menu-row">
+      <div><div class="dish">Slow Lamb Shoulder</div><div class="desc">Champ, minted pea, caper &amp; rosemary, twelve-hour roast.</div></div>
+      <div class="price">€28</div>
+    </div>
+    <div class="menu-row">
+      <div><div class="dish">Sticky Toffee &amp; Bushmills Caramel</div><div class="desc">Warm date sponge, whiskey caramel, brown-bread ice cream.</div></div>
+      <div class="price">€11</div>
+    </div>
+  </div>
+  <div class="menu-foot rv">
+    <a href="#" class="btn btn-line">Full dinner menu</a>
+    <a href="#order" class="btn btn-solid">Order delivery &amp; takeout</a>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">Gallery</span><h2>Inside the room</h2></div>
+      <p>Candlelight, copper, and the slow turn of an evening by the fire.</p>
+    </div>
+    <div class="gal-grid rv">
+      <div class="ph g-tall" data-cap="The snug"></div>
+      <div class="ph g-wide" data-cap="Dining room at dusk"></div>
+      <div class="ph" data-cap="Oysters & stout"></div>
+      <div class="ph" data-cap="The hearth"></div>
+      <div class="ph g-wide" data-cap="Sunday roast"></div>
+      <div class="ph" data-cap="Brown bread"></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="wrap">
+  <div class="duo">
+    <div class="card rv">
+      <div class="ph" data-cap="Private dining — the long room"></div>
+      <span class="label">Events &amp; Private Dining</span>
+      <h3>Gather your people.</h3>
+      <p>From intimate dinners of ten to the whole house for a celebration — bespoke menus, a sommelier's pairing, and the private long room overlooking the quay.</p>
+      <a href="#reserve" class="btn btn-line">Enquire about events</a>
+    </div>
+    <div class="card rv" id="order">
+      <div class="ph" data-cap="Takeaway — wrapped & ready"></div>
+      <span class="label">At Home</span>
+      <h3>Order delivery &amp; takeout.</h3>
+      <p>Our hearth favourites, packed to travel. Order ahead for collection on the quay, or have it delivered across the city within the hour.</p>
+      <a href="#" class="btn btn-solid">Start an order</a>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap res-grid">
+    <div class="res-copy rv">
+      <span class="label">Reservations</span>
+      <h2>Reserve a table</h2>
+      <p>Book your place by the fire. For parties larger than eight, please contact us directly and we'll take care of the rest.</p>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault(); this.querySelector('.btn-solid').textContent='Request sent ✓';">
+      <div class="field"><label>Name</label><input type="text" placeholder="Your name" required /></div>
+      <div class="field"><label>Phone</label><input type="tel" placeholder="+353" required /></div>
+      <div class="field"><label>Date</label><input type="date" required /></div>
+      <div class="field"><label>Time</label><input type="time" required /></div>
+      <div class="field full"><label>Guests</label>
+        <select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7 – 8 guests</option><option>9+ (call us)</option></select>
+      </div>
+      <button type="submit" class="btn btn-solid">Request reservation</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Linds<span>·</span>mind</div>
+        <p>A modern Irish table on the Galway quay. Hearth, harvest &amp; hospitality since 1998.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>4 The Long Walk<br>The Quay, Galway<br>H91 X2Y3, Ireland</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Tue – Thu · 17:30 – 22:00<br>Fri – Sat · 17:00 – 23:00<br>Sun · 12:30 – 21:00<br>Mon · Closed</p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Reservations</a>
+        <a href="#">+353 91 000 000</a>
+        <a href="#">hello@lindsmind.ie</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Lindsmind Irish Restaurant</p>
+      <p>Editorial Direction · 01</p>
+    </div>
+  </div>
+</footer>
+<template id="__bundler_thumbnail" data-bg-color="#F4EFE4">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F4EFE4"/>
+    <text x="600" y="430" font-family="Georgia, serif" font-size="320" font-weight="600" fill="#19372B" text-anchor="middle">L</text>
+    <rect x="500" y="500" width="200" height="3" fill="#9C7C42"/>
+    <text x="600" y="560" font-family="Georgia, serif" font-size="38" fill="#1C1A14" text-anchor="middle" letter-spacing="6">LINDSMIND</text>
+  </svg>
+</template>
+</body>
+</html>

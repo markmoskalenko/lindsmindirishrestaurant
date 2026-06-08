@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lindsmind · Three Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Jost:wght@300;400;500&family=Spectral:ital,wght@0,400;0,500;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #ECE7DA; --ink: #21201A; --ink-soft: #5C5849; --line: rgba(33,32,26,0.14); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 44px; }
+  a { color: inherit; }
+
+  .top { padding: 64px 0 8px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+  .top .mark { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em; }
+  .top .meta { font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .lead { padding: 48px 0 56px; max-width: 880px; }
+  .lead .eyebrow { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6b3f; font-weight: 600; }
+  .lead h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(46px, 7vw, 92px); line-height: 1.02; margin: 20px 0 22px; letter-spacing: -0.01em; }
+  .lead h1 em { font-style: italic; color: #2A4D3D; }
+  .lead p { font-size: 19px; color: var(--ink-soft); max-width: 64ch; }
+  .lead .note { margin-top: 22px; font-size: 14px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px; }
+  .lead .note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #C06B45; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-bottom: 30px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; text-decoration: none; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(33,32,26,0.4); }
+  .preview { height: 290px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; }
+  .preview .num { position: absolute; top: 16px; left: 20px; font-size: 12px; letter-spacing: 0.2em; }
+  .preview .ttl { font-size: 46px; line-height: 1; text-align: center; }
+  .preview .tag { margin-top: 14px; font-size: 13px; }
+  .swatches { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+  .swatches i { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,0.08) inset; }
+
+  /* per-direction preview themes */
+  .p-edit { background: #F4EFE4; }
+  .p-edit .num { color: #9C7C42; font-family: 'Hanken Grotesk'; }
+  .p-edit .ttl { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: #1C1A14; }
+  .p-edit .ttl em { font-style: italic; color: #19372B; }
+  .p-edit .tag { font-family: 'Hanken Grotesk'; letter-spacing: 0.22em; text-transform: uppercase; color: #9C7C42; font-weight: 600; }
+
+  .p-her { background: radial-gradient(120% 90% at 50% 0%, rgba(200,164,81,0.16), transparent 60%), #14180F; }
+  .p-her .num { color: #C8A451; font-family: 'Jost'; }
+  .p-her .ttl { font-family: 'Playfair Display', serif; font-weight: 600; color: #F0EAD8; }
+  .p-her .tag { font-family: 'Jost'; letter-spacing: 0.22em; text-transform: uppercase; color: #C8A451; }
+  .p-her .frame { position: absolute; inset: 16px; border: 1px solid rgba(200,164,81,0.4); pointer-events: none; }
+
+  .p-bot { background: #FBFAF4; }
+  .p-bot .num { color: #6E8B6A; font-family: 'Mulish'; font-weight: 700; }
+  .p-bot .ttl { font-family: 'Spectral', serif; font-weight: 500; color: #24281F; }
+  .p-bot .ttl em { font-style: italic; color: #6E8B6A; }
+  .p-bot .ttl .c { color: #C06B45; }
+  .p-bot .tag { font-family: 'Mulish'; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6E8B6A; }
+  .p-bot .leaf { width: 14px; height: 14px; border-radius: 0 14px 0 14px; background: #C06B45; transform: rotate(-12deg); position: absolute; top: 20px; right: 22px; }
+
+  .body { padding: 28px 30px 30px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
+  .body h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 27px; }
+  .body .sub { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px; }
+  .body p { font-size: 15px; color: var(--ink-soft); margin: 16px 0 22px; flex: 1; }
+  .specs { display: flex; flex-direction: column; margin-bottom: 26px; }
+  .specs div { display: flex; flex-direction: column; gap: 3px; border-bottom: 1px dashed var(--line); padding: 11px 0; }
+  .specs div:first-child { padding-top: 2px; }
+  .specs span { color: var(--ink-soft); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .specs b { font-weight: 600; font-size: 14.5px; }
+  .view { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); align-self: flex-start; }
+  .view .arr { transition: transform .25s ease; }
+  .card:hover .view .arr { transform: translateX(5px); }
+
+  footer { padding: 50px 0 60px; margin-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+  @media (max-width: 940px) { .grid { grid-template-columns: 1fr; } .wrap { padding: 0 24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">Lindsmind Irish Restaurant</div>
+    <div class="meta">Website · 3 Visual Directions</div>
+  </div>
+
+  <div class="lead">
+    <div class="eyebrow">Design Exploration</div>
+    <h1>Three ways to set <em>the table.</em></h1>
+    <p>One restaurant, three distinct visual languages — each a complete responsive homepage covering reservations, menu, story, gallery, events and ordering. Open any direction below to walk through it live, then we'll refine the one that feels most like Lindsmind.</p>
+    <div class="note">Built with tasteful placeholders — swap in real photography when ready.</div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="direction-editorial.html">
+      <div class="preview p-edit">
+        <div class="num">01</div>
+        <div class="ttl">Linds<em>·</em>mind</div>
+        <div class="tag">A modern Irish table</div>
+        <div class="swatches"><i style="background:#F4EFE4"></i><i style="background:#19372B"></i><i style="background:#9C7C42"></i><i style="background:#1C1A14"></i></div>
+      </div>
+      <div class="body">
+        <h3>The Editorial</h3>
+        <div class="sub">Minimal · Light</div>
+        <p>Magazine-quiet and generous with whitespace. Thin rules, big serif headlines, and a warm linen calm. Lets the food and words breathe.</p>
+        <div class="specs">
+          <div><span>Mood</span><b>Calm &amp; minimal</b></div>
+          <div><span>Type</span><b>Cormorant Garamond</b></div>
+          <div><span>Palette</span><b>Linen · Racing green</b></div>
+        </div>
+        <span class="view">View direction <span class="arr">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="direction-heritage.html">
+      <div class="preview p-her">
+        <div class="frame"></div>
+        <div class="num">02</div>
+        <div class="ttl">Lindsmind</div>
+        <div class="tag">The Public House</div>
+        <div class="swatches"><i style="background:#11150F"></i><i style="background:#C8A451"></i><i style="background:#F0EAD8"></i><i style="background:#1C2218"></i></div>
+      </div>
+      <div class="body">
+        <h3>The Heritage Snug</h3>
+        <div class="sub">Premium · Dark</div>
+        <p>Candle-lit and ornamental. Aged gold on near-black, framed borders and a grand display serif — the warmth of an old Irish public house, made elegant.</p>
+        <div class="specs">
+          <div><span>Mood</span><b>Moody &amp; elegant</b></div>
+          <div><span>Type</span><b>Playfair Display</b></div>
+          <div><span>Palette</span><b>Charcoal-green · Gold</b></div>
+        </div>
+        <span class="view">View direction <span class="arr">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="direction-botanical.html">
+      <div class="preview p-bot">
+        <div class="leaf"></div>
+        <div class="num">03</div>
+        <div class="ttl">Rooted in <em>green</em><span class="c">.</span></div>
+        <div class="tag">Seasonal &amp; fresh</div>
+        <div class="swatches"><i style="background:#FBFAF4"></i><i style="background:#6E8B6A"></i><i style="background:#C06B45"></i><i style="background:#24281F"></i></div>
+      </div>
+      <div class="body">
+        <h3>The Wildgreen</h3>
+        <div class="sub">Modern · Airy</div>
+        <p>Bright, botanical and contemporary. Sage and clay, rounded imagery, and asymmetric overlapping layouts — a seasonal kitchen full of daylight.</p>
+        <div class="specs">
+          <div><span>Mood</span><b>Fresh &amp; modern</b></div>
+          <div><span>Type</span><b>Spectral + Mulish</b></div>
+          <div><span>Palette</span><b>Sage · Clay · Paper</b></div>
+        </div>
+        <span class="view">View direction <span class="arr">→</span></span>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <span>© 2026 Lindsmind Irish Restaurant — design exploration</span>
+    <span>Pick a direction, or mix elements across all three</span>
+  </footer>
+</div>
+</body>
+</html>
